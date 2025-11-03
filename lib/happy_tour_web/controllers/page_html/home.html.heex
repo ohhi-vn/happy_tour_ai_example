@@ -1,0 +1,188 @@
+<Layouts.flash_group flash={@flash} />
+<div class="container mx-auto items-center">
+  <header class="navbar px-4 sm:px-6 lg:px-8">
+    <div class="flex-1">
+      <a href="/" class="flex-1 flex w-fit items-center gap-5">
+        <img src={~p"/images/logo.png"} width="80" />
+        <span class="text-3xl font-semibold">Happy Tour</span>
+      </a>
+    </div>
+    <div class="flex-none">
+      <ul class="flex flex-column px-1 space-x-4 items-center">
+        <li>
+        Home Page
+        </li>
+        <li></li>
+      </ul>
+    </div>
+  </header>
+  `
+  <div class="flex flex-row items-start">
+    <div class="flex flex-col items-start gap-3 m-20">
+      <div class="text-2xl font-bold">Suppliers</div>
+      <div class="h-5" />
+
+      <div class="card w-70 bg-base-100 card-lg shadow-md">
+        <div class="card-body">
+          <h2 class="card-title">
+          <.link
+            navigate={~p"/suppliers/hotels/list"}
+            class="text-lg font-semibold"
+          >
+            Hotels
+          </.link>
+          </h2>
+          <p>Number of Hotels: {@stats.hotel_count}</p>
+          <div class="justify-end card-actions">
+          <a href={~p"/suppliers/hotels/new"} class="btn btn-primary">New</a>
+          <a href={~p"/suppliers/hotels/list"} class="btn btn-primary">List All</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="card w-70 bg-base-100 card-lg shadow-md">
+        <div class="card-body">
+          <h2 class="card-title">
+          <.link
+            navigate={~p"/suppliers/transports/list"}
+            class="text-lg font-semibold"
+          >
+          Transportations
+          </.link>
+          </h2>
+          <p>Number of Transportations: {@stats.transport_count}</p>
+          <div class="justify-end card-actions">
+          <a href={~p"/suppliers/transports/new"} class="btn btn-primary">New</a>
+          <a href={~p"/suppliers/transports/list"} class="btn btn-primary">List All</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="card w-70 bg-base-100 card-lg shadow-md">
+        <div class="card-body">
+          <h2 class="card-title">
+          <.link
+            navigate={~p"/suppliers/restaurants/list"}
+            class="text-lg font-semibold"
+          >
+          Restaurants
+          </.link>
+          </h2>
+          <p>Number of restaurants: {@stats.restaurant_count}</p>
+          <div class="justify-end card-actions">
+          <a href={~p"/suppliers/restaurants/new"} class="btn btn-primary">New</a>
+          <a href={~p"/suppliers/restaurants/list"} class="btn btn-primary">List All</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="card w-70 bg-base-100 card-lg shadow-md">
+        <div class="card-body">
+          <h2 class="card-title">
+          <.link
+            navigate={~p"/suppliers/tour_guides/list"}
+            class="text-lg font-semibold"
+          >
+          Tour Guides
+          </.link>
+          </h2>
+          <p>Number of Tour Guides: {@stats.tour_guide_count}</p>
+          <div class="justify-end card-actions">
+          <a href={~p"/suppliers/tour_guides/new"} class="btn btn-primary">New</a>
+          <a href={~p"/suppliers/tour_guides/list"} class="btn btn-primary">List All</a>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="flex flex-col items-start gap-3 m-20">
+      <div class="text-2xl font-bold">Tour Routes</div>
+      <div class="h-5" />
+
+      <div class="card w-70 bg-base-100 card-lg shadow-md">
+        <div class="card-body">
+          <h2 class="card-title">
+          <.link
+            navigate={~p"/tours/locations/list"}
+            class="text-lg font-semibold"
+          >
+          Locations
+          </.link>
+          </h2>
+          <p>Number of locations: {@stats.location_count}</p>
+          <div class="justify-end card-actions">
+          <a href={~p"/tours/locations/new"} class="btn btn-primary">New</a>
+          <a href={~p"/tours/locations/list"} class="btn btn-primary">List All</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="card w-70 bg-base-100 card-lg shadow-md">
+        <div class="card-body">
+          <h2 class="card-title">
+          <.link
+            navigate={~p"/tours/attractions/list"}
+            class="text-lg font-semibold"
+          >
+          Attractions
+          </.link>
+          </h2>
+          <p>Number of Attractions: {@stats.attraction_count}</p>
+          <div class="justify-end card-actions">
+          <a href={~p"/tours/attractions/new"} class="btn btn-primary">New</a>
+          <a href={~p"/tours/attractions/list"} class="btn btn-primary">List All</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="card w-70 bg-base-100 card-lg shadow-md">
+        <div class="card-body">
+          <h2 class="card-title">
+          <.link
+            navigate={~p"/tours/routes/list"}
+            class="text-lg font-semibold"
+          >
+          Tour Routes
+          </.link>
+          </h2>
+          <p>Number of Tour Routes: {@stats.tour_route_count}</p>
+          <div class="justify-end card-actions">
+          <a href={~p"/tours/routes/new"} class="btn btn-primary">New</a>
+          <a href={~p"/tours/routes/list"} class="btn btn-primary">List All</a>
+          </div>
+        </div>
+      </div>
+
+    </div>
+
+    <div class="flex flex-col items-start gap-3 m-20">
+      <div class="text-2xl font-bold">Tour Maker</div>
+      <div class="h-5" />
+
+      <div class="card w-70 bg-base-100 card-lg shadow-md">
+        <div class="card-body">
+          <h2 class="card-title">
+          Prompt
+          </h2>
+          <p>For interactive by chat style, you can use the chat feature to ask questions and receive answers.</p>
+          <div class="justify-end card-actions">
+          <a href={~p"/chat"} class="btn btn-primary">New</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="card w-70 bg-base-100 card-lg shadow-md">
+        <div class="card-body">
+          <h2 class="card-title">
+          AI + Functions
+          </h2>
+          <p>For input require and run extractor by AI</p>
+          <div class="justify-end card-actions">
+          <a href={~p"/aiagents/extract"} class="btn btn-primary">New</a>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</div>

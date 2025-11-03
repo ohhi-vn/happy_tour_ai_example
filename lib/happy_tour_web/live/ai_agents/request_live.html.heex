@@ -1,0 +1,99 @@
+<Layouts.app {assigns}>
+  <.header>
+    {@page_title}
+  </.header>
+
+  <.simple_form
+    :let={form}
+    id="restaurant_form"
+    as={:form}
+    for={@form}
+    phx-change="validate"
+    phx-submit="save"
+  >
+    <div class="flex flex-col gap-8 space-y-8 md:space-y-0">
+      <div class="w-1/2">
+        <.input
+          field={form[:title]}
+          label="Title"
+          placeholder="Enter a title for easy identification"
+        />
+      </div>
+      <div class="w-1/2">
+        <.input
+          field={form[:requirement]}
+          label="Requirement"
+          type="textarea"
+          placeholder="Enter a requirements about tour for AI can process"
+        />
+      </div>
+    </div>
+
+    <:actions>
+      <.button type="primary">AI Extract</.button>
+    </:actions>
+  </.simple_form>
+
+  <div class="mt-8">
+    <h2 class="text-2xl font-semibold">Extracted Data</h2>
+    <div class="mt-4">
+      <%= if map_size(@extracted_data) > 0 do %>
+        <div class="flex flex-col items-start gap-3 m-5">
+        <%= for {key, value} <- @extracted_data do %>
+
+          <div class="card w-full bg-base-100 card-lg shadow-md">
+            <div class="card-body">
+              <h2 class="card-title">
+              {String.upcase(to_string(key))}
+              </h2>
+              <p>Data:
+              <pre><%= inspect(value) %></pre>
+              </p>
+            </div>
+          </div>
+
+        <% end %>
+        </div>
+
+        <div class="h-10" />
+        <.button type="primary" phx-click="collect_suppliers">Collect Suppliers</.button>
+
+        <%= if map_size(@suppliers) > 0 do %>
+          <div class="h-10"/>
+           <h2 class="text-lg font-semibold">Suppliers Data</h2>
+             <div class="h-5" />
+             <div class="flex flex-col items-start gap-3 m-5">
+          <%= for {key, value} <- @suppliers do %>
+
+            <div class="card w-full bg-base-100 card-lg shadow-md">
+              <div class="card-body">
+                <h2 class="card-title">
+                {String.upcase(to_string(key))}
+                </h2>
+                <p>Data:
+                <pre><%= inspect(value) %></pre>
+                </p>
+              </div>
+            </div>
+
+          <% end %>
+          </div>
+          <div class="h-10" />
+          <.button type="primary" phx-click="estimate_cost">Estimate Cost</.button>
+            <div class="h-5" />
+          <%= if @total_cost != nil do %>
+             <h2 class="text-lg font-semibold">Cost Data</h2>
+              <div class="h-5" />
+            <p>Total Cost: {@total_cost}</p>
+          <% end %>
+        <% end %>
+      <% else %>
+        <%= if @processing do %>
+          <p>Processing...</p>
+        <% else %>
+          <p>No extracted data available.</p>
+        <% end %>
+      <% end %>
+    </div>
+  </div>
+</Layouts.app>

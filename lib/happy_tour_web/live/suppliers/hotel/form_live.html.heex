@@ -1,0 +1,28 @@
+<Layouts.app {assigns}>
+  <.header>
+    {@page_title}
+  </.header>
+
+  <.simple_form
+    :let={form}
+    id="hotel_form"
+    as={:form}
+    for={@form}
+    phx-change="validate"
+    phx-submit="save"
+  >
+    <div class="sm:flex gap-8 space-y-8 md:space-y-0">
+      <div class="sm:w-2/5"><.input field={form[:name]} label="Name" /></div>
+      <div class="sm:w-2/5"><.input field={form[:location]} label="Location" /></div>
+      <div class="sm:w-1/5">
+        <.input field={form[:rank]} label="rank (star 1-5)" type="number" />
+      </div>
+    </div>
+
+    <.room_inputs form={form} />
+
+    <:actions>
+      <.button type="primary">Save</.button>
+    </:actions>
+  </.simple_form>
+</Layouts.app>

@@ -1,0 +1,11 @@
+import Config
+
+# Configure your database in dev environment
+config :happy_tour, HappyTour.Repo,
+  database: "happy_tour_dev", # Replace with your database name
+  pool_size: 15,
+  stacktrace: true,
+  show_sensitive_data_on_connection_error: true,
+  username: "your_account",
+  password: "your_password",
+  hostname: "your_hostname"

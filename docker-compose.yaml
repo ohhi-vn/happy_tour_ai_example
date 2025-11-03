@@ -1,0 +1,21 @@
+version: "3.8"
+
+# This is a Docker Compose file for setting up a PostgreSQL database with pgvector extension.
+# main application not added yet.
+
+services:
+  db:
+    image: pgvector/pgvector:pg18 # Or another suitable tag like pgvector/pgvector:latest
+    container_name: pgvector-db
+    environment:
+      POSTGRES_USER: dev
+      POSTGRES_PASSWORD: test_db_change_password
+      POSTGRES_DB: happy_tour_dev
+    ports:
+      - "5432:5432"
+    volumes:
+      - pgdata_happy_tour:/var/lib/postgresql/data # Persistent data storage
+    #   - ./init.sql:/docker-entrypoint-initdb.d/init.sql # Optional: Initialization script
+
+volumes:
+  pgdata_happy_tour:

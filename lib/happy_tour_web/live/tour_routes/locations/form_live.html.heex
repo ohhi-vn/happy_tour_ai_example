@@ -1,0 +1,23 @@
+<Layouts.app {assigns}>
+  <.header>
+    {@page_title}
+  </.header>
+
+  <.simple_form
+    :let={form}
+    id="attraction_form"
+    as={:form}
+    for={@form}
+    phx-change="validate"
+    phx-submit="save"
+  >
+    <div class="sm:flex gap-8 space-y-8 md:space-y-0">
+      <div class="sm:w-1/5"><.input field={form[:name]} type="text" label="Name" /></div>
+      <div class="sm:w-1/5"><.input field={form[:description]} type="textarea" label="Description" /></div>
+    </div>
+
+    <:actions>
+      <.button type="primary">Save</.button>
+    </:actions>
+  </.simple_form>
+</Layouts.app>
