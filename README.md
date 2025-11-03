@@ -14,6 +14,18 @@ Need to add `vector` extension to the database by open psql and run:
 CREATE EXTENSION vector;
 ```
 
+Note: you can use docker-compose.yaml to start the database. Still need run `CREATE EXTENSION vector;`
+
+```
+docker-compose up -d
+```
+
+Init database by run:
+
+```bash
+mix ash.migrate
+```
+
 ## AI config
 
 Go to [Google AI Studio](https://aistudio.google.com/) and create new API key.
